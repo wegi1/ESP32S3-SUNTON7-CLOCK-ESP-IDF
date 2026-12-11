@@ -1,0 +1,64 @@
+#pragma once
+
+#include <stddef.h>
+#include <stdint.h>
+
+void vTaskDisableColon(void *pvParameters);
+void sync_internal_rtc_with_ds3231(void);
+void init_RTC_subsystem(void); // Nowa funkcja inicjalizująca zadania RTC
+void print_RTC(void);
+void set_minutes_menu(void);
+void draw_hollow_rectangle(uint16_t *buffer, uint16_t buf_w, uint16_t buf_h, uint16_t x, uint16_t y, uint16_t w,
+                           uint16_t h, uint16_t thickness, uint16_t color);
+
+// NOWOŚĆ: Przerobiona, w pełni wizualna funkcja edycji minut wywoływana z vTaskTouch
+void wait_for_release(void);
+void vTaskMenuEngine(void *pvParameters);
+void draw_common_menu_base(void);
+void set_hours_menu(void);
+void set_day_menu(void);
+void set_month_menu(void);
+void set_year_menu(void);
+void reset_seconds_to_zero(void);
+void set_light_menu(void);
+int calc_dow(int y, int m, int d);
+const char *getDayofweek(uint8_t number);
+void init_NVS_system(void);
+void save_brightness_to_NVS(uint8_t day_val, uint8_t night_val);
+uint8_t load_brightness_from_NVS(volatile uint8_t *night_out);
+uint8_t get_max_days_in_month(int year, uint8_t month);
+void vTaskFourHourIncrementer(void *pvParameters);
+void init_spiffs_storage(void);
+void wyswietl_jpeg_ze_spiffs(const char *sciezka_pliku);
+int edit_number_menu(const char *title, int title_x, int start_val, int min_val, int max_val, bool is_year);
+bool save_wifi_credentials_to_SPIFFS(const char *ssid, const char *password);
+bool load_wifi_credentials_from_SPIFFS(char *ssid_out, size_t ssid_max_len, char *pass_out, size_t pass_max_len);
+void print_internal_ram_stats(const char *etap);
+void set_ntp_menu(void);
+void vTaskHardwareTouchDriver(void *pvParameters);
+void set_ntp_and_demo_menu(void);
+void run_vector_dots_demo_loop(void);
+void refresh_menu_self(void);
+void set_max_brightness(void);
+void restore_brightness(void);
+void set_brightness(uint8_t dana);
+void run_paint_menu(void);
+void draw_brush_circle(uint16_t *buf, int cx, int cy, int r, uint16_t color);
+void draw_paint_toolbar(int sel_color_idx, int sel_size_idx);
+void flush_screen_vsync(void);
+void apply_scheduled_brightness(uint8_t hour, bool force = false);
+void save_slide_settings_to_NVS(void);
+void load_slide_settings_from_NVS(void);
+void draw_slide_menu_screen(void);
+void set_slide_menu(void);
+void show_all_photos_manual(void);
+void Draw_Bitmap_RGB565(uint16_t *framebuffer, uint16_t x, uint16_t y, const uint16_t *bitmap, uint16_t w, uint16_t h);
+void set_ota_menu(void);
+void init_lcd_backlight_pwm(int gpio_num);
+void vTaskWeather(void *pvParameters);
+void handle_auto_photo_trigger(void);
+void pwm_fade_in(uint8_t start_val, uint8_t end_val);
+void pwm_fade_out(uint8_t start_val, uint8_t end_val);
+void pwm_fade_in_from_current(uint8_t end_val);
+void pwm_fade_out_from_current(uint8_t end_val);
+void show_photo_with_fade(const char *filepath, uint8_t fade_min, uint8_t fade_max, uint32_t display_ms);
