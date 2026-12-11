@@ -1,0 +1,16 @@
+{
+  "name": "ESP32-S3 Vector Clock (7-inch 800*480)",
+  "version": "2.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "merged-flash_0x00_SUNTON_7_IDF-CLOCK.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
